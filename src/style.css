@@ -1,0 +1,50 @@
+:root { --berry: #9b1c32; --ink: #22324d; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #b9d0ea; font-family: Figtree, sans-serif; color: var(--ink); }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; opacity: 0; transition: opacity .45s ease; }
+#scene:active { cursor: grabbing; }
+.ready #scene { opacity: 1; }
+header { position: fixed; top: 36px; left: 44px; pointer-events: none; }
+h1 { font: 400 68px/1 Caprasimo, serif; color: var(--berry); letter-spacing: -.01em; }
+header p { margin-top: 10px; font-size: 19px; font-weight: 700; paint-order: stroke fill; -webkit-text-stroke: 4px #f7faff; transition: color .5s, -webkit-text-stroke-color .5s; }
+/* A snow-white edge keeps the berry name clear on the pale day sky and on the dark one */
+h1 { paint-order: stroke fill; -webkit-text-stroke: 9px #f7faff; stroke-linejoin: round; transition: font-size .4s; }
+.night header p { color: #f1f6fd; -webkit-text-stroke-color: #14203c; }
+html { transition: background .5s; }
+html.night, .night body { background: #1b2a4e; }
+#wait { position: fixed; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 600; pointer-events: none; transition: opacity .5s; }
+.night #wait { color: #f1f6fd; }
+.ready #wait { opacity: 0; }
+
+/* One floating bar: white by day, dark navy by night */
+:root { --panel: #fff; --on: var(--ink); --hover: #e6eef9; --line: #cfdbeb; --shade: 0 10px 30px rgb(34 50 77 / .22); }
+.night { --panel: #14203c; --on: #eef4fd; --hover: #26365c; --line: #3a4b74; --shade: 0 10px 30px rgb(3 8 24 / .5); }
+.dock { position: fixed; left: 0; right: 0; bottom: 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; pointer-events: none; }
+.bar { display: flex; align-items: center; gap: 4px; padding: 7px; border-radius: 20px; background: var(--panel); color: var(--on); box-shadow: var(--shade); pointer-events: auto; transition: opacity .3s, transform .3s, background .5s, color .5s; }
+.quiet .bar { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.bar button { display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 16px 0 13px; border: 0; border-radius: 14px; background: none; color: inherit; font: 700 16px/1 Figtree, sans-serif; white-space: nowrap; cursor: pointer; transition: background .2s; }
+.bar button:hover, .bar button[aria-pressed=true] { background: var(--hover); }
+.bar #tour { background: var(--berry); color: #fff; }
+.bar #tour:hover { background: #b3243d; }
+.bar button:active svg { transform: scale(.9); }
+.bar button:focus-visible { outline: 3px solid #58a8ff; outline-offset: 1px; }
+.bar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
+.bar i { width: 1px; height: 24px; margin: 0 6px; background: var(--line); }
+#sun .day, #sun.to-day .moon { display: none; }
+#sun.to-day .day { display: inline; }
+.opening .bar > :not(#skip), .bar #skip, .bar #whole { display: none; }
+.zoomed .bar #whole, .opening .bar #skip { display: flex; }
+@media (max-width: 900px) { .bar button { padding: 0 12px; } .bar button:not(#tour, #skip) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+#place { max-width: calc(100vw - 32px); font-size: 17px; font-weight: 700; padding: 11px 18px; border-radius: 14px; background: var(--panel); color: var(--on); box-shadow: var(--shade); opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s, background .5s, color .5s; }
+#place.on { opacity: 1; transform: none; }
+#card { position: fixed; top: 0; left: 0; width: max-content; max-width: 330px; padding: 16px 20px 18px; background: var(--panel); color: var(--on); border-radius: 16px; box-shadow: var(--shade); opacity: 0; transition: opacity .25s, background .5s, color .5s; pointer-events: none; }
+#card.on { opacity: 1; }
+#card h2 { font: 800 22px/1.2 Figtree, sans-serif; color: var(--berry); transition: color .5s; }
+.night #card h2 { color: #fff; }
+#card p { margin-top: 6px; font-size: 18px; font-weight: 600; line-height: 1.35; }
+/* Down in the street or up on the sleigh, the name steps back */
+.playing h1 { font-size: 34px; -webkit-text-stroke-width: 6px; }
+.playing header { top: 24px; left: 32px; }
+.playing header p { display: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
