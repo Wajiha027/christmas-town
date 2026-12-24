@@ -2,6 +2,8 @@
 
 *In this town, no one works, huss huss huss.*
 
+**[Visit the village](https://christmas-town-jade.vercel.app)** (best in Chrome on a laptop or desktop)
+
 A full-screen 3D Christmas village in the snow, seen from above like a model village. It is built with [Three.js](https://threejs.org), plain JavaScript and [Vite](https://vite.dev). Every house, person, car and tree is modelled in code.
 
 ## Run it
